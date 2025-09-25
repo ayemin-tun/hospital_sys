@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Docotrs</title>
+</head>
+<body>
+<a href="{%url 'index'%}">All doctor</a>| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="{%url 'create_doctor'%}">Create doctor</a>| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="{%url 'higher_salary'%}">higher_salary</a>| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="{%url 'neurology_doctors'%}">All neurology_doctors</a>| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="{%url 'date_range'%}">All date_range</a>| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+<hr/>
+<h1>{{title|default:"Create"}} Doctors</h1>
+<form method="post">
+    {%csrf_token%}
+    {{form.as_p}}
+    <button type="submit">{{title|default:"Save"}}</button>
+</form>
+</body>
+</html>

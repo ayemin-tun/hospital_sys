@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctor Lists</title>
+</head>
+<body>
+<a href="{%url 'index'%}">All doctor</a>| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="{%url 'create_doctor'%}">Create doctor</a>| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="{%url 'higher_salary'%}">higher_salary</a>| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="{%url 'neurology_doctors'%}">All neurology_doctors</a>| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="{%url 'date_range'%}">All date_range</a>| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+
+<hr/>
+<h1>{{title|default:"Doctor Lists"}}</h1>
+
+{%for doc in doctors %}
+<ul>
+    <li>Name: {{doc.name}}</li>
+    <li>hospital: {{doc.hospital.name}} </li>
+    <li>Specialization:{{doc.specialization}} </li>
+    <li>Salary:{{doc.salary}} </li>
+
+    <li>
+        <a href="{% url 'update' doc.id%}">Update</a>
+        <a href="{% url 'delete' doc.id%}">Delete</a>
+    </li>
+<hr>
+</ul>
+{%empty%}
+<h5>No doctor available</h5>
+{%endfor%}
+</body>
+</html>
